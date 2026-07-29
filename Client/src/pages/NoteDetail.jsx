@@ -115,3 +115,6 @@ const NoteDetail = () => {
 }
 
 export default NoteDetail
+
+
+
