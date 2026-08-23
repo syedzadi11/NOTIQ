@@ -2,5 +2,6 @@ venv/
 __pycache__/
 *.pyc
 .env
+ca.pem
 instance/
 migrations/versions/
