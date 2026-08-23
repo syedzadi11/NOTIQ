@@ -32,29 +32,6 @@ def create_note_service(data, user_id):
     db.session.add(note)
     db.session.commit()
     return jsonify(note_schema.dump(note)), 201
-# def create_note_service(data, user_id):
-#     try:
-#         validated_data = note_schema.load(data)
-#     except ValidationError as err:
-#         return jsonify({"error": err.messages}), 400
-
-#     title = validated_data.get("title")
-#     content = validated_data.get("content")
-#     tag_names = data.get("tags", [])
-
-#     note = Note(title=title, content=content, user_id=user_id)
-
-#     for tag_name in tag_names:
-#         tag = Tag.query.filter_by(name=tag_name).first()
-#         if not tag:
-#             tag = Tag(name=tag_name)
-#             db.session.add(tag)
-#         note.tags.append(tag)
-
-#     db.session.add(note)
-#     db.session.commit()
-#     return jsonify(note_schema.dump(note)), 201
-
 
 def get_notes_service(user_id):
     page = request.args.get('page', 1, type=int)
